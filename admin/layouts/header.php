@@ -1,13 +1,13 @@
 <?php
+//
     session_start();
     require_once($baseUrl.'../untils/untillity.php');
     require_once($baseUrl.'../database/dbhelper.php');
-    
+//đăng nhập
     $user = getUserToken();
     if($user == null){
         header('Location:'.$baseUrl.' ./authen/login.php');
         die();
-    $icon;
     }
 
 ?>
@@ -24,7 +24,6 @@
         <link rel="stylesheet" href="<?=$baseUrl?>CSS/admin.css">
         <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
         <link rel="icon" type="image/jpg" href="https://symbols.vn/wp-content/uploads/2021/12/Hinh-anh-Do-An-Chibi-doc-dao-nhat.jpg">
-
     </head>
     <body class="sb-nav-fixed">
         <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
