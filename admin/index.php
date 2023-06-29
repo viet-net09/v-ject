@@ -1,5 +1,6 @@
 <?php
 $baseUrl = '';
+//index của dashboard
     $title = 'Dashboard';
     require_once ('layouts/header.php');
 ?>
