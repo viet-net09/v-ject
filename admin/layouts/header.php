@@ -7,6 +7,7 @@
     if($user == null){
         header('Location:'.$baseUrl.' ./authen/login.php');
         die();
+        die();
     $icon;
     }
 
