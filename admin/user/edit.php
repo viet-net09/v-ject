@@ -2,7 +2,12 @@
 $baseUrl ='../';
     $title = 'Thêm/Sửa tài khoản người dùng';
     require_once ('../layouts/header.php');
-    $msg = $fullname = $email = $phone_number = $address ='';
+
+	$msg = $fullname = $email = $phone_number = $address = $role_id ='';
+	require_once ('form_save.php');
+	$sql = "SELECT * FROM role";
+	$roleItems = executeResult($sql);
+
 ?>
 <link rel="stylesheet" href="<?=$baseUrl?>CSS/admin.css">
 <div class="row" style="margin-top: 30px;">
@@ -22,6 +27,21 @@ $baseUrl ='../';
 							<input required="true" type="text" class="form-control" id="usr" name="fullname" value="<?=$fullname?>">
 						</div>
 						<div class="form-group">
+							<label for="usr">Role</label>
+							<select class="form-control" id="role_id" name="role_id" required="true">
+							<option value="">Chọn</option>
+							<?php 
+								foreach($roleItems as $role){
+									if ($role['id'] == $role_id) {
+									echo'<option selected value="'.$role['id'].'">'.$role['name'].'</option>';
+									}else{
+									echo'<option value="'.$role['id'].'">'.$role['name'].'</option>';
+									}
+								}
+							?>
+							</select>			
+						</div>
+						<div class="form-group">
 							<label for="email">Email:</label>
 							<input required="true" type="email" class="form-control" id="email" name="email" value="<?=$email?>">
 						</div>
@@ -30,8 +50,8 @@ $baseUrl ='../';
 							<input required="true" type="tel" class="form-control" id="phone_number" name="phone_number" value="<?=$phone_number?>">
 						</div>
                         <div class="form-group">
-							<label for="email">Địa chỉ:</label>
-							<input required="true" type="email" class="form-control" id="email" name="email" value="<?=$email?>">
+							<label for="address">Địa chỉ:</label>
+							<input required="true" type="address" class="form-control" id="address" name="address" value="<?=$address ?>">
 						</div>
 						<div class="form-group">
 							<label for="pwd">Mật khẩu:</label>

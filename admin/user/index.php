@@ -11,7 +11,7 @@ $baseUrl ='../';
 <div class="row" style="margin-top: 30px;">
    <div class="col-md-12 table-responsive">
     <h4>Quản lý người dùng</h4>
-    <button class="btn btn-success">Thêm tài khoản</button>
+    <a href="./edit.php"><button class="btn btn-success">Thêm tài khoản</button></a>
     <table class="table table-bordered table-hover" style="margin-top: 30px;">
         <thead>
             <th>STT</th>
@@ -34,8 +34,8 @@ $baseUrl ='../';
                         <td>'.$item['phone_number'].'</td>
                         <td>'.$item['address'].'</td>
                         <td>'.$item['role_name'].'</td>
-                        <td style="width: 50px"><button class="btn btn-warning">sửa
-                        </button></td>
+                        <td style="width: 50px"><a href="edit.php?id='.$item['id'].'"><button class="btn btn-warning">sửa
+                        </button></a></td>
                         <td style="width: 50px"><button class="btn btn-danger">xóa
                         </button></td>
                     </tr> ';
