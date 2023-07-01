@@ -3,13 +3,31 @@ $baseUrl ='../';
     $title = 'Thêm/Sửa tài khoản người dùng';
     require_once ('../layouts/header.php');
 
-	$msg = $fullname = $email = $phone_number = $address = $role_id ='';
+	$id = $msg = $fullname = $email = $phone_number = $address = $role_id ='';
 	require_once ('form_save.php');
+
+	$id = getGet('id');
+if($id != '' && $id > 0 ) {
+	$sql = "SELECT * FROM users WHERE id = '$id'";
+	$userItem = executeResult($sql, true);
+	if($userItem != null) {
+		$$fullname = $userItem['fullname'];
+        $email = $userItem['email'];
+        $phone_number = $userItem['phone_number'];
+        $address = $userItem['address'];
+        $role_id = $userItem['role_id'];
+        
+	}else{
+		$id = 0;
+	}
+}else{
+	$id = 0;
+}
 	$sql = "SELECT * FROM role";
 	$roleItems = executeResult($sql);
 
 ?>
-<link rel="stylesheet" href="<?=$baseUrl?>CSS/admin.css">
+<link rel="stylesheet" href="../CSS/admin.css">
 <div class="row" style="margin-top: 30px;">
    <div class="col-md-12 table-responsive">
     <h4>Thêm/Sửa tài khoản người dùng</h4>
@@ -21,11 +39,12 @@ $baseUrl ='../';
 					<h5  class="text-center" style="color: red;" ><?= $msg ?></h5>
 				</div>
 				<div class="panel-body">
-					<form method="post" onsubmit="return validateFrom">
+					<form method="post" onsubmit="return validateFrom();" style="margin-top: 30px;">
 						<div class="form-group">
 							<label for="usr">Họ và tên</label>
 							<input required="true" type="text" class="form-control" id="usr" name="fullname" value="<?=$fullname?>">
 						</div>
+						<input type="text" name="id" value="<?=$id?>" hidden="true">
 						<div class="form-group">
 							<label for="usr">Role</label>
 							<select class="form-control" id="role_id" name="role_id" required="true">
@@ -55,16 +74,14 @@ $baseUrl ='../';
 						</div>
 						<div class="form-group">
 							<label for="pwd">Mật khẩu:</label>
-							<input required="true" type="password" class="form-control" id="pwd" name="password" minlength="8">
+							<input <?=($id > 0?'':'required="true"')?> type="password" class="form-control" id="pwd" name="password" minlength="8">
 						</div>
 						<div class="form-group">
 							<label for="confirmation_pwd">Nhập lại mật khẩu</label>
-							<input required="true" type="password" class="form-control" id="confirmation_pwd">
+							<input <?=($id > 0?'':'required="true"')?> type="password" class="form-control" id="confirmation_pwd">
 						</div>
-						<P>
-							<a href="../authen/login.php">Đã có tài khoản</a>
-						</P>
-						<button type="submit" class="btn btn-success">Đăng kí</button>
+
+						<button type="submit" class="btn btn-success">Cập nhập</button>
 					</form>
 				</div>
 			</div>
