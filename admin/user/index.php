@@ -7,7 +7,6 @@ $baseUrl ='../';
     $sql = "SELECT users.*, role.name as role_name FROM users LEFT JOIN role ON users.role_id = role.id WHERE users.deleted = 0";
     $data = executeResult($sql);
 ?>
-lava
 <link rel="stylesheet" href="<?=$baseUrl?>CSS/admin.css">
 <div class="row" style="margin-top: 30px;">
    <div class="col-md-12 table-responsive">
@@ -57,7 +56,7 @@ lava
     function deleteUser(id) {
         var option = confirm('Xóa tài khoản?');
         if (!option) return;
-        $.post('form_api.php', {
+        $.post('form_delete.php', {
             'id': id,
             'action': 'delete'
         }, function(data) {

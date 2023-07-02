@@ -4,7 +4,7 @@ $baseUrl ='../';
     require_once ('../layouts/header.php');
 
 	$id = $msg = $fullname = $email = $phone_number = $address = $role_id ='';
-	require_once ('form_save.php');
+	require_once ('form_update.php');
 
 	$id = getGet('id');
 if($id != '' && $id > 0 ) {
@@ -39,12 +39,12 @@ if($id != '' && $id > 0 ) {
 					<h5  class="text-center" style="color: red;" ><?= $msg ?></h5>
 				</div>
 				<div class="panel-body">
-					<form method="post" onsubmit="return validateFrom();" style="margin-top: 30px;">
+					<form method="post" onsubmit="return validateFrom();">
 						<div class="form-group">
 							<label for="usr">Họ và tên</label>
 							<input required="true" type="text" class="form-control" id="usr" name="fullname" value="<?=$fullname?>">
+							<input type="text" name="id" value="<?=$id?>" hidden="true">
 						</div>
-						<input type="text" name="id" value="<?=$id?>" hidden="true">
 						<div class="form-group">
 							<label for="usr">Role</label>
 							<select class="form-control" id="role_id" name="role_id" required="true">
