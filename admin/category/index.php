@@ -31,7 +31,7 @@ $baseUrl ='../';
 							<input required="true" type="text" class="form-control" id="usr" name="name" value="<?=$name?>">
 							<input type="text" name="id" value="<?=$id?>" hidden="true">
 					    </div>
-                    <button class="btn btn-success">Thêm danh mục</button>
+                    <button class="btn btn-success">Lưu</button>
         </form>
     </div>
    <div class="col-md-6 table-responsive">

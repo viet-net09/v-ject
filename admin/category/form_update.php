@@ -9,7 +9,8 @@
         $sql = "UPDATE category SET name = '$name' WHERE id = $id";
         execute($sql);
         # code...
-    }else {
-        $sql = "INSERT INTO category(name) VALUES ('$name')";
-        execute($sql);
     }
+    // else {
+    //     $sql = "INSERT INTO category(name) VALUES ('$name')";
+    //     execute($sql);
+    // }
