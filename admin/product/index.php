@@ -9,6 +9,7 @@ $baseUrl ='../';
 <div class="row" style="margin-top: 30px;">
    <div class="col-md-12 table-responsive">
     <h4>Quản lý sản phẩm</h4>
+    
     <a href="./edit.php"><button class="btn btn-success">Thêm sản phẩm</button></a>
     <table class="table table-bordered table-hover" style="margin-top: 30px;">
         <thead>
@@ -29,11 +30,13 @@ $baseUrl ='../';
                 echo 
                    '<tr>
                         <td>'.(++$index).'</td>
-                        <td><img src="'.$item['thumbnail'].'" alt="" style="height:100px"></td>
+                        <td><img src="'.$item['thumbnail'].'" alt="" style="height:160px"></td>
                         <td>'.$item['title'].'</td>
                         <td>'.number_format($item['price']).'VNĐ</td>
                         <td>'.number_format($item['discount']).'VNĐ</td>
                         <td>'.$item['category_name'].'</td>
+                        <td style="width: 50px"><a href="edit.php?id='.$item['id'].'"><button class="btn btn-warning">sửa
+                        </button></a></td>
                         <td style="width: 50px">
                         
                            <button onclick="deleteProduct('.$item['id'].')" class="btn btn-danger">xóa</button>

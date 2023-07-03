@@ -3,14 +3,14 @@
         $id = getPost('id');
         $name = getPost('name');
         # code...
+        if ($id > 0) {
+            $sql = "UPDATE category SET name = '$name' WHERE id = $id";
+            execute($sql);
+            # code...
+        }
+        else {
+            $sql = "INSERT INTO category(name) VALUES ('$name')";
+            execute($sql);
+        }
     }
 
-    if ($id > 0) {
-        $sql = "UPDATE category SET name = '$name' WHERE id = $id";
-        execute($sql);
-        # code...
-    }
-    // else {
-    //     $sql = "INSERT INTO category(name) VALUES ('$name')";
-    //     execute($sql);
-    // }
