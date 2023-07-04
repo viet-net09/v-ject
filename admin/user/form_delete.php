@@ -24,7 +24,6 @@
         $updated_at = date('Y-m-d H:i:s');
         $sql = "UPDATE users SET deleted = 1, updated_at = '$updated_at'
         WHERE id = $id";
-        echo $sql;
         execute($sql);
     }
 ?>

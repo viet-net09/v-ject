@@ -2,7 +2,7 @@
 $baseUrl ='../';
     $title = 'Quản lý sản phẩm';
     require_once ('../layouts/header.php');
-    $sql = "SELECT products.*, category.name as category_name FROM products LEFT JOIN category ON products.category_id = category.id AND products.deleted = 0";
+    $sql = "SELECT products.*, category.name as category_name FROM products LEFT JOIN category ON products.category_id = category.id WHERE products.deleted = 0";
     $data = executeResult($sql);
 ?>
 <link rel="stylesheet" href="<?=$baseUrl?>CSS/admin.css">
@@ -62,13 +62,13 @@ $baseUrl ='../';
             // Handle the response here
             if (data.success) {
                 // User account was successfully deleted
-                alert('Tài khoản đã được xóa thành công.');
+                alert('Sản phẩm đã được xóa thành công.');
                 // Perform any additional actions or page updates
                 // For example, you can reload the page:
                 location.reload();
             } else {
                 // There was an error deleting the user account
-                alert('Tài khoản đã được xóa thành công.');
+                alert('Sản phâm đã được xóa thành công.');
                 location.reload();
             }
         });

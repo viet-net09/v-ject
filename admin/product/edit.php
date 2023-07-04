@@ -33,59 +33,69 @@ if($id != '' && $id > 0 ) {
    <div class="col-md-12 table-responsive">
     <a href="./index.php"><h4>Thêm/Sửa tài khoản người dùng</h4></a>
     <h5  class="text-center" style="color: red;" ><?= $msg ?></h5>
-    <div class="warpper">
-	<div class="from-box">
-		<div class="container">
-			<div class="panel panel-primary" style="width: 480px; margin: 0px auto; margin-top: 50px;">
-				<div class="panel-heading">
-				</div>
-				<div class="panel-body">
+			<div class="panel panel-primary">
+				<div class="panel-body" style="width: auto; margin: 20px 30px; margin-top: 50px;">
 					<form method="post">
-						<div class="form-group">
-							<label for="usr">Tên sản phẩm</label>
-							<input required="true" type="text" class="form-control" id="usr" name="title" value="<?=$title?>">
-							<input type="text" name="id" value="<?=$id?>" hidden="true">
+						<div class="row">
+							<div class="col-md-9 col-12" style="padding: 10px 10px;">
+								<div class="form-group">
+									<label for="usr">Tên sản phẩm</label>
+									<input required="true" type="text" class="form-control" id="usr" name="title" value="<?=$title?>">
+									<input type="text" name="id" value="<?=$id?>" hidden="true">
+								</div>
+								<div>
+									<label for="address">Nội dung:</label>
+									<textarea class="form-control" name="description" id="" cols="140" rows="10"><?=$description?></textarea>
+								</div>
+								<button class="btn btn-success">Lưu</button>
+							</div>
+							<div class="col-md-3 col-12">
+								<div class="form-group">
+									<label for="thumbnail">Thumbnail:</label>
+									<input required="true" type="thumbnail" class="form-control" id="thumbnail" name="thumbnail" value="<?=$thumbnail?>"
+									onchange="updateThumbnail()" >
+								</div>
+								<img  id="thumbnail_img" src="<?=$thumbnail?>" alt="" style="max-width: 200px; max-height: 200px; padding: 10px 10px;">
+								<div class="form-group">
+									<label for="usr">Danh mục sản phẩm</label>
+									<select class="form-control" id="category_id" name="category_id" required="true">
+									<option value="">Chọn</option>
+									<?php 
+										foreach($categoryItems as $item){
+											if ($item['id'] == $category_id) {
+											echo'<option selected value="'.$item['id'].'">'.$item['name'].'</option>';
+											}else{
+											echo'<option value="'.$item['id'].'">'.$item['name'].'</option>';
+											}
+										}
+									?>
+									</select>			
+								</div>
+						
+								<div class="form-group">
+									<label for="price">Giá gốc:</label>
+									<input required="true" type="number" class="form-control" id="price" name="price" value="<?=$price?>">
+								</div>
+								<div class="form-group">
+									<label for="discount">Giảm giá:</label>
+									<input required="true" type="number" class="form-control" id="discount" name="discount" value="<?=$discount?>">
+								</div>
+							</div>
 						</div>
-						<div class="form-group">
-							<label for="usr">Danh mục sản phẩm</label>
-							<select class="form-control" id="category_id" name="category_id" required="true">
-							<option value="">Chọn</option>
-							<?php 
-								foreach($categoryItems as $item){
-									if ($item['id'] == $category_id) {
-									echo'<option selected value="'.$item['id'].'">'.$item['name'].'</option>';
-									}else{
-									echo'<option value="'.$item['id'].'">'.$item['name'].'</option>';
-									}
-								}
-							?>
-							</select>			
-						</div>
-						<div class="form-group">
-							<label for="thumbnail">Thumbnail:</label>
-							<input required="true" type="thumbnail" class="form-control" id="thumbnail" name="thumbnail" value="<?=$thumbnail?>">
-						</div>
-                        <div class="form-group">
-							<label for="price">Giá gốc:</label>
-							<input required="true" type="number" class="form-control" id="price" name="price" value="<?=$price?>">
-						</div>
-                        <div class="form-group">
-							<label for="discount">Giảm giá:</label>
-							<input required="true" type="number" class="form-control" id="discount" name="discount" value="<?=$discount?>">
-						</div>
-                        <div class="form-group">
-							<label for="address">Nội dung:</label>
-							<textarea name="description" id="" cols="62" rows="5"><?=$description?></textarea>
-						</div>
-						<button type="submit" class="btn btn-success">Lưu</button>
 					</form>
 				</div>
-			</div>
 		</div>
 	</div>
 </div>
-   </div>
-</div>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script type="text/javascript">
+    function updateThumbnail(id) {
+		$('#thumbnail_img').attr('src',$('#thumbnail').val())
+    }
+</script>
+
 
 <?php
     require_once ('../layouts/footer.php');
