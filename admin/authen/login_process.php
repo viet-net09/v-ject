@@ -8,7 +8,8 @@ if(!empty($_POST)) {
     $email = getPost('email');
     $pwd = getPost('password');
     $pwd =  getSecurityMD5($pwd);
-    $sql = "SELECT * FROM users WHERE email = '$email' AND password = '$pwd'";
+    $sql = "SELECT * FROM users WHERE email = '$email' 
+    AND password = '$pwd' AND deleted = 0";
     $useExist = executeResult("SELECT * FROM users WHERE email = '$email'", true);
     $userExist = executeResult($sql, true);
     
