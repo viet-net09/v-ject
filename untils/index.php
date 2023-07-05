@@ -5,14 +5,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Trang chủ - Đặt ngay</title>
+        <title>Shop Homepage - Start Bootstrap Template</title>
         <!-- Favicon-->
-      
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <!-- Bootstrap icons-->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css " rel="stylesheet" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
         <!-- Core theme CSS (includes Bootstrap)-->
         <link rel="stylesheet" href="../admin/CSS/untils.css";>
-        <link rel="icon" type="image/jpg" href="https://f18-zpc.zdn.vn/1443436288021792312/68283d447e56ae08f747.jpg">
     <body>
         <!-- Navigation-->
         <nav class="navbar navbar-expand-lg navbar-light bg-light">
@@ -59,14 +58,14 @@
                     <div class="col mb-5">
                         <div class="card h-100">
                             <!-- Product image-->
-                            <img class="card-img-top" src="https://tuhoctiengtrung.vn/wp-content/uploads/2019/08/hinh-anh-gioi-thieu-mon-an-viet-nam-bang-tieng-trung-4.jpg" alt="..." />
+                            <img class="card-img-top" src="https://dummyimage.com/450x300/dee2e6/6c757d.jpg" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
                                     <!-- Product name-->
-                                    <h5 class="fw-bolder">Bánh chưng</h5>
+                                    <h5 class="fw-bolder">Sản phẩm được yêu thích</h5>
                                     <!-- Product price-->
-                                    40.000 - 60.000
+                                    $40.00 - $80.00
                                 </div>
                             </div>
                             <!-- Product actions-->
@@ -80,12 +79,12 @@
                             <!-- Sale badge-->
                             <div class="badge bg-dark text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sale</div>
                             <!-- Product image-->
-                            <img class="card-img-top" src="https://beptueu.vn/hinhanh/tintuc/top-15-hinh-anh-mon-an-ngon-viet-nam-khien-ban-khong-the-roi-mat-1.jpg" alt="..." />
+                            <img class="card-img-top" src="https://dummyimage.com/450x300/dee2e6/6c757d.jpg" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
                                     <!-- Product name-->
-                                    <h5 class="fw-bolder">Bánh mì thịt nướng</h5>
+                                    <h5 class="fw-bolder">Sản phẩm đặc biệt</h5>
                                     <!-- Product reviews-->
                                     <div class="d-flex justify-content-center small text-warning mb-2">
                                         <div class="bi-star-fill"></div>
@@ -95,8 +94,8 @@
                                         <div class="bi-star-fill"></div>
                                     </div>
                                     <!-- Product price-->
-                                    <span class="text-muted text-decoration-line-through">30.000</span>
-                                    25.000
+                                    <span class="text-muted text-decoration-line-through">$20.00</span>
+                                    $18.00
                                 </div>
                             </div>
                             <!-- Product actions-->
@@ -110,15 +109,15 @@
                             <!-- Sale badge-->
                             <div class="badge bg-dark text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sale</div>
                             <!-- Product image-->
-                            <img class="card-img-top" src="https://d13jio720g7qcs.cloudfront.net/images/guides/origin/5f0fe05b4ac8e.jpg" alt="..." />
+                            <img class="card-img-top" src="https://dummyimage.com/450x300/dee2e6/6c757d.jpg" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
                                     <!-- Product name-->
-                                    <h5 class="fw-bolder">Phở ngan</h5>
+                                    <h5 class="fw-bolder">Sản phẩm giảm giá</h5>
                                     <!-- Product price-->
-                                    <span class="text-muted text-decoration-line-through">50.000</span>
-                                    35.000
+                                    <span class="text-muted text-decoration-line-through">$50.00</span>
+                                    $25.00
                                 </div>
                             </div>
                             <!-- Product actions-->
@@ -130,12 +129,12 @@
                     <div class="col mb-5">
                         <div class="card h-100">
                             <!-- Product image-->
-                            <img class="card-img-top" src="https://images.foody.vn/res/g108/1070676/prof/s640x400/foody-upload-api-foody-mobile-bun-dau-cv-210325154255.jpg" alt="..." />
+                            <img class="card-img-top" src="https://dummyimage.com/450x300/dee2e6/6c757d.jpg" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
                                     <!-- Product name-->
-                                    <h5 class="fw-bolder">Bún chả</h5>
+                                    <h5 class="fw-bolder">Sản phẩm bán chạy</h5>
                                     <!-- Product reviews-->
                                     <div class="d-flex justify-content-center small text-warning mb-2">
                                         <div class="bi-star-fill"></div>
@@ -145,7 +144,7 @@
                                         <div class="bi-star-fill"></div>
                                     </div>
                                     <!-- Product price-->
-                                    25.000
+                                    $40.00
                                 </div>
                             </div>
                             <!-- Product actions-->
@@ -159,15 +158,15 @@
                             <!-- Sale badge-->
                             <div class="badge bg-dark text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sale</div>
                             <!-- Product image-->
-                            <img class="card-img-top" src="https://beptueu.vn/hinhanh/tintuc/banh-cuon-hinh-anh-mon-an-dac-san-viet-nam.jpg" alt="..." />
+                            <img class="card-img-top" src="https://dummyimage.com/450x300/dee2e6/6c757d.jpg" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
                                     <!-- Product name-->
-                                    <h5 class="fw-bolder">Bánh cuốn</h5>
+                                    <h5 class="fw-bolder">Sản phẩm giảm giá</h5>
                                     <!-- Product price-->
-                                    <span class="text-muted text-decoration-line-through">40.000</span>
-                                    25.000
+                                    <span class="text-muted text-decoration-line-through">$50.00</span>
+                                    $25.00
                                 </div>
                             </div>
                             <!-- Product actions-->
@@ -179,14 +178,14 @@
                     <div class="col mb-5">
                         <div class="card h-100">
                             <!-- Product image-->
-                            <img class="card-img-top" src="https://th.bing.com/th/id/OIP.Skuz-xI_nmfj47B2aZ8jhgHaJ4?pid=ImgDet&rs=1" alt="..." />
+                            <img class="card-img-top" src="https://dummyimage.com/450x300/dee2e6/6c757d.jpg" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
                                     <!-- Product name-->
-                                    <h5 class="fw-bolder">Xôi ngũ sắc</h5>
+                                    <h5 class="fw-bolder">Sản phẩm được yêu thích</h5>
                                     <!-- Product price-->
-                                    30.000 - 50.000
+                                    $120.00 - $280.00
                                 </div>
                             </div>
                             <!-- Product actions-->
@@ -200,12 +199,12 @@
                             <!-- Sale badge-->
                             <div class="badge bg-dark text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sale</div>
                             <!-- Product image-->
-                            <img class="card-img-top" src="https://img.taste.com.au/p2JJWGhF/w1200-h630-cfill/taste/2018/01/beef-mince-rice-paper-rolls-134339-1.jpg" alt="..." />
+                            <img class="card-img-top" src="https://dummyimage.com/450x300/dee2e6/6c757d.jpg" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
                                     <!-- Product name-->
-                                    <h5 class="fw-bolder">Phở cuốn</h5>
+                                    <h5 class="fw-bolder">Sản phẩm đặc biệt</h5>
                                     <!-- Product reviews-->
                                     <div class="d-flex justify-content-center small text-warning mb-2">
                                         <div class="bi-star-fill"></div>
@@ -215,8 +214,8 @@
                                         <div class="bi-star-fill"></div>
                                     </div>
                                     <!-- Product price-->
-                                    <span class="text-muted text-decoration-line-through">60.000</span>
-                                    55.000
+                                    <span class="text-muted text-decoration-line-through">$20.00</span>
+                                    $18.00
                                 </div>
                             </div>
                             <!-- Product actions-->
@@ -228,12 +227,12 @@
                     <div class="col mb-5">
                         <div class="card h-100">
                             <!-- Product image-->
-                            <img class="card-img-top" src="https://th.bing.com/th/id/OIP.cbE2zjwE7vENfp8MC8HPKQHaHa?pid=ImgDet&rs=1" alt="..." />
+                            <img class="card-img-top" src="https://dummyimage.com/450x300/dee2e6/6c757d.jpg" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
                                     <!-- Product name-->
-                                    <h5 class="fw-bolder">Nem lụi</h5>
+                                    <h5 class="fw-bolder">Sản phẩm bán chạy</h5>
                                     <!-- Product reviews-->
                                     <div class="d-flex justify-content-center small text-warning mb-2">
                                         <div class="bi-star-fill"></div>
@@ -243,7 +242,7 @@
                                         <div class="bi-star-fill"></div>
                                     </div>
                                     <!-- Product price-->
-                                    50.000
+                                    $40.00
                                 </div>
                             </div>
                             <!-- Product actions-->
