@@ -8,6 +8,7 @@ $baseUrl ='../';
     $data = executeResult($sql);
 ?>
 <link rel="stylesheet" href="<?=$baseUrl?>CSS/admin.css">
+
 <div class="row" style="margin-top: 30px;">
    <div class="col-md-12 table-responsive">
     <h4>Quản lý người dùng</h4>

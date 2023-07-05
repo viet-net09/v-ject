@@ -30,7 +30,7 @@ if($id != '' && $id > 0 ) {
 <link rel="stylesheet" href="../CSS/admin.css">
 <div class="row" style="margin-top: 30px;">
    <div class="col-md-12 table-responsive">
-    <h4>Thêm/Sửa tài khoản người dùng</h4>
+    <a href="./index.php"><h4>Thêm/Sửa tài khoản người dùng</h4></a>
     <div class="warpper">
 	<div class="from-box">
 		<div class="container">

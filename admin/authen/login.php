@@ -3,11 +3,13 @@ session_start();
 require_once ('../../untils/untillity.php');
 require_once ('../../database/dbhelper.php');
 require_once ('./login_process.php');
+
 	$user = getUserToken();
 	if($user != null ) {
-		header('Location: ../index.php ');
+		header('Location: ../home/index.php ');
 		die();
 	}
+
 ?>
 <!DOCTYPE html>
 <html>

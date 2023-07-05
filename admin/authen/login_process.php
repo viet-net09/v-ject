@@ -25,7 +25,7 @@ if(!empty($_POST)) {
             $sql = "INSERT INTO tokens (user_id, token, created_at)
                     VALUES ('$userId', '$token', '$created_at')";
             execute($sql);
-            header('Location: ../index.php');
+            header('Location: ../home/index.php ');
             die();
         }
     }

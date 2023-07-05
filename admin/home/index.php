@@ -1,8 +1,8 @@
 <?php
-$baseUrl = '';
+$baseUrl = '../';
 //index của dashboard
     $title = 'Dashboard';
-    require_once ('layouts/header.php');
+    require_once ('../layouts/header.php');
 ?>
 <div class="row">
    <div class="col-md-12">
@@ -11,5 +11,5 @@ $baseUrl = '';
 </div>
 
 <?php
-    require_once ('layouts/footer.php');
+    require_once ('../layouts/footer.php');
 ?>
