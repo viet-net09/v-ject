@@ -1,3 +1,13 @@
+<?php
+//
+    session_start();
+    require_once('untils/untillity.php');
+    require_once('database/dbhelper.php');
+//đăng nhập
+
+$sql = "SELECT * FROM category";
+$menuItem = executeResult($sql);
+?>
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -11,17 +21,22 @@
         <!-- Bootstrap icons-->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css " rel="stylesheet" />
         <!-- Core theme CSS (includes Bootstrap)-->
-        <link rel="stylesheet" href="../admin/CSS/untils.css";>
+        <link rel="stylesheet" href="./admin/CSS/admin.css";>
         <link rel="icon" type="image/jpg" href="https://f18-zpc.zdn.vn/1443436288021792312/68283d447e56ae08f747.jpg">
     <body>
         <!-- Navigation-->
         <nav class="navbar navbar-expand-lg navbar-light bg-light">
             <div class="container px-4 px-lg-5">
-                <a class="navbar-brand" href="#!">The September</a>
+                <a class="navbar-brand" href="index.php">The September</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
-                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#!">Trang chủ</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.php">Trang chủ</a></li>
+                        <?php
+                            foreach ($menuItem as $item ) {
+                                echo '<li><a class="nav-link" href="category.php?id='.$item['id'].'">'.$item['name'].'</a></li>';
+                            }
+                        ?>
                         <li class="nav-item"><a class="nav-link" href="#!">Tổng quan</a></li>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Shop</a>
@@ -46,10 +61,41 @@
         <!-- Header-->
         <header class="bg-dark py-5">
             <div class="container px-4 px-lg-5 my-5">
-                <div class="text-center text-white">
-                    <h1 class="display-4 fw-bolder">Tìm món ngon</h1>
-                    <p class="lead fw-normal text-white-50 mb-0">Dễ dàng - Gọn gàng -  Nhanh chóng</p>
-                </div>
+            <div id="demo" class="carousel slide" data-ride="carousel">
+
+<!-- Indicators -->
+<ul class="carousel-indicators">
+  <li data-target="#demo" data-slide-to="0" class="active"></li>
+  <li data-target="#demo" data-slide-to="1"></li>
+  <li data-target="#demo" data-slide-to="2"></li>
+</ul>
+
+<!-- The slideshow -->
+<div class="carousel-inner">
+  <div class="carousel-item active">
+    <img src="https://cdn.tgdd.vn/Files/2021/10/23/1392936/huong-dan-chi-tiet-cach-lam-mien-tron-thit-bo-kieu-han-quoc-202112301225177254.jpg"
+     alt="Los Angeles" style="width: 420px; height: 100%;">
+  </div>
+  <div class="carousel-item">
+    <img src="https://nhaphonet.vn/wp-content/uploads/2023/04/com-tam-sa-bi-chuong-da-lat-2.jpg" 
+    alt="Chicago" style="width: 420px; height: 100%;">
+  </div>
+  <div class="carousel-item">
+    <img src="https://cdn3.ivivu.com/2022/08/B%C3%BAn-ch%E1%BA%A3-Tuy%E1%BA%BFt-34-2.jpg"
+     alt="New York" style="width: 420px; height: 100%;">
+  </div>
+</div>
+
+<!-- Left and right controls -->
+<a class="carousel-control-prev" href="#demo" data-slide="prev">
+  <span class="carousel-control-prev-icon"></span>
+</a>
+<a class="carousel-control-next" href="#demo" data-slide="next">
+  <span class="carousel-control-next-icon"></span>
+</a>
+
+</div>
+                
             </div>
         </header>
         <!-- Section-->
