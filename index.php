@@ -6,7 +6,11 @@
 //đăng nhập
 
 $sql = "SELECT * FROM category";
-$menuItem = executeResult($sql);
+$menuItems = executeResult($sql);
+
+$sql = "SELECT products.*, category.name AS category_name FROM products
+LEFT JOIN category ON products.category_id = category.id ORDER BY products.updated_at DESC LIMIT 0,8";
+$lastItem = executeResult($sql);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -98,8 +102,61 @@ $menuItem = executeResult($sql);
                 
             </div>
         </header>
+      
         <!-- Section-->
         <section class="py-5">
+        <center><h1>Các món mới</h1></center>
+        <div class="container px-4 px-lg-5 mt-5">
+            <div class="col mb-5">
+            <div class="row">
+                <?php 
+                    foreach ($lastItem as $item) {
+                        echo ' <div class="col-md-3 col-6">
+                        <div class="col mb-5">
+                            <div class="card h-100">
+                                    <img src="'.$item['thumbnail'].'" class="card-img-top" alt="" style="width: 100%; height:100px">
+                                <div class="card-body p-4">
+                                <p style = "font-weight: bold;">'.$item['category_name'].'</p>
+                                <p style = "font-weight: bold;">'.$item['title'].'</p>
+                                <p style="color: red; font-weight: bold;">'.number_format($item['discount']).'VNĐ</p>
+                                </div>
+                            </div>
+                        </div>
+                </div>';
+                    }
+    foreach($menuItems as $item){
+        $sql = "SELECT products.*, category.name AS category_name FROM products
+        LEFT JOIN category ON products.category_id = category.id WHERE products.category_id =".$item['id']."
+        ORDER BY products.updated_at DESC LIMIT 0,4";
+        $items = executeResult($sql);
+        if ($items == null || count($items)< 4) continue;
+            # code..
+        
+    }
+                ?>
+                 <center><h1><?=$item['name']?></h1></center>
+                <?php 
+                    foreach ($items as $pItem) {
+                        echo ' <div class="col-md-3 col-6">
+                        <div class="col mb-5">
+                            <div class="card h-100">
+                                    <img src="'.$pItem['thumbnail'].'" class="card-img-top" alt="" style="width: 100%; height:100px">
+                                <div class="card-body p-4">
+                                <p style = "font-weight: bold;">'.$pItem['category_name'].'</p>
+                                <p style = "font-weight: bold;">'.$pItem['title'].'</p>
+                                <p style="color: red; font-weight: bold;">'.number_format($pItem['discount']).'VNĐ</p>
+                                </div>
+                            </div>
+                        </div>
+                </div>';
+            }
+                ?>
+            </div>
+            </div>
+        </div>
+    
+            
+
             <div class="container px-4 px-lg-5 mt-5">
                 <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
                     <div class="col mb-5">
