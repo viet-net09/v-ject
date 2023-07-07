@@ -6,10 +6,12 @@
 //đăng nhập
 
 $sql = "SELECT * FROM category";
+$menuItem = executeResult($sql);
+
 $menuItems = executeResult($sql);
 
 $sql = "SELECT products.*, category.name AS category_name FROM products
-LEFT JOIN category ON products.category_id = category.id ORDER BY products.updated_at DESC LIMIT 0,8";
+LEFT JOIN category ON products.category_id = category.id ORDER BY products.updated_at DESC limit 0,12";
 $lastItem = executeResult($sql);
 ?>
 <!DOCTYPE html>
@@ -124,15 +126,15 @@ $lastItem = executeResult($sql);
                         </div>
                 </div>';
                     }
-    foreach($menuItems as $item){
-        $sql = "SELECT products.*, category.name AS category_name FROM products
-        LEFT JOIN category ON products.category_id = category.id WHERE products.category_id =".$item['id']."
-        ORDER BY products.updated_at DESC LIMIT 0,4";
-        $items = executeResult($sql);
-        if ($items == null || count($items)< 4) continue;
-            # code..
-        
-    }
+                    foreach($menuItems as $item){
+                        $sql = "SELECT products.*, category.name AS category_name FROM products
+                        LEFT JOIN category ON products.category_id = category.id WHERE products.category_id =".$item['id']."
+                        ORDER BY products.updated_at DESC LIMIT 0,4";
+                        $items = executeResult($sql);
+                        if ($items == null || count($items)< 4) continue;
+                            # code..
+                        
+                    }
                 ?>
                  <center><h1><?=$item['name']?></h1></center>
                 <?php 
@@ -151,6 +153,7 @@ $lastItem = executeResult($sql);
                 </div>';
             }
                 ?>
+      
             </div>
             </div>
         </div>
