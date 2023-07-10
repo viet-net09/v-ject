@@ -9,8 +9,8 @@ $baseUrl ='../';
 <link rel="stylesheet" href="<?=$baseUrl?>CSS/admin.css">
 <div class="row" style="margin-top: 30px;">
    <div class="col-md-12 table-responsive">
-    <h4>Quản lý phản hồi</h4>
-    <a href="./edit.php"><button class="btn btn-success">Thêm tài khoản</button></a>
+    <h4>Quản lý đơn hàng</h4>
+
     <table class="table table-bordered table-hover" style="margin-top: 30px;">
         <thead>
             <th>STT</th>

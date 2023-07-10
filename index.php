@@ -126,15 +126,18 @@ $lastItem = executeResult($sql);
                         </div>
                 </div>';
                     }
+                ?>
+                    <?php
+                $conunt = 0;
                     foreach($menuItems as $item){
                         $sql = "SELECT products.*, category.name AS category_name FROM products
                         LEFT JOIN category ON products.category_id = category.id WHERE products.category_id =".$item['id']."
-                        ORDER BY products.updated_at DESC LIMIT 0,4";
+                        ORDER BY products.updated_at DESC limit 0,4";
                         $items = executeResult($sql);
                         if ($items == null || count($items)< 4) continue;
                             # code..
                         
-                    }
+                    
                 ?>
                  <center><h1><?=$item['name']?></h1></center>
                 <?php 
@@ -153,12 +156,14 @@ $lastItem = executeResult($sql);
                 </div>';
             }
                 ?>
-      
+           <?php
+                    }
+            ?>
             </div>
             </div>
         </div>
     
-            
+       
 
             <div class="container px-4 px-lg-5 mt-5">
                 <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
