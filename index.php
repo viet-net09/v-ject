@@ -31,7 +31,7 @@ $lastItem = executeResult($sql);
                         <div class="col-md-3 col-6">
                         <div class="col mb-5">
                             <div class="card h-100">
-                                    <img src="'.$item['thumbnail'].'" class="card-img-top" alt="" style="width: 100%; height:260px">
+                                    <img src="'.$item['thumbnail'].'" class="card-img-top" alt="" style="width: 100%; height:220px">
                                 <div class="card-body p-2">
                                     <center>
                                     <p style = "font-weight: bold;">'.$item['category_name'].'</p>
@@ -64,7 +64,7 @@ $lastItem = executeResult($sql);
                         <div class="col-md-3 col-6">
                         <div class="col mb-5">
                             <div class="card h-100">
-                                    <img src="'.$pItem['thumbnail'].'" class="card-img-top" alt="" style="width: 100%; height:160px">
+                                    <img src="'.$pItem['thumbnail'].'" class="card-img-top" alt="" style="width: 100%; height:220px">
                                 <div class="card-body p-4">
                                     <center>
                                     <p style = "font-weight: bold;">'.$pItem['category_name'].'</p>
