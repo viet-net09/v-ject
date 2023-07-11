@@ -23,65 +23,64 @@ $lastItem = executeResult($sql);
         <section class="py-5">
         <center><h1>Các món mới</h1></center>
         <div class="container px-4 px-lg-5 mt-5">
-            <div class="col mb-5">
             <div class="row">
-                <?php 
-                    foreach ($lastItem as $item) {
-                        echo ' 
-                        <div class="col-md-3 col-6">
-                        <div class="col mb-5">
-                            <div class="card h-100">
-                                    <img src="'.$item['thumbnail'].'" class="card-img-top" alt="" style="width: 100%; height:220px">
-                                <div class="card-body p-2">
-                                    <center>
-                                    <p style = "font-weight: bold;">'.$item['category_name'].'</p>
-                                    <p style = "font-weight: bold;">'.$item['title'].'</p>
-                                    <span class="text-muted text-decoration-line-through"><p style="color: red; font-weight: bold;">'.number_format($item['price']).'VNĐ</p></span>
-                                    <p style="color: red; font-weight: bold;">'.number_format($item['discount']).'VNĐ</p>
-                                    </center>
-                                </div>
-                            </div>
-                        </div>
-                        </div>';
-                    }
-                ?>
-                    <?php
-                $conunt = 0;
-                    foreach($menuItems as $item){
-                        $sql = "SELECT products.*, category.name AS category_name FROM products
-                        LEFT JOIN category ON products.category_id = category.id WHERE products.category_id =".$item['id']."
-                        ORDER BY products.updated_at DESC limit 0,4";
-                        $items = executeResult($sql);
-                        if ($items == null || count($items)< 4) continue;
-                            # code..
-                        
-                    
-                ?>
-                 <center><h1><?=$item['name']?></h1></center>
-                <?php 
-                    foreach ($items as $pItem) {
-                        echo '
-                        <div class="col-md-3 col-6">
-                        <div class="col mb-5">
-                            <div class="card h-100">
-                                    <img src="'.$pItem['thumbnail'].'" class="card-img-top" alt="" style="width: 100%; height:220px">
+                    <?php 
+                        foreach ($lastItem as $item) {
+                            echo ' 
+                            <div class="col-md-3 col-6">
+                            <div class="col mb-5">
+                                <div class="card h-100">
+                                <img class="card-img-top" src="'.$item['thumbnail'].'" class="card-img-top" alt="" ">
                                 <div class="card-body p-4">
-                                    <center>
-                                    <p style = "font-weight: bold;">'.$pItem['category_name'].'</p>
-                                    <p style = "font-weight: bold;">'.$pItem['title'].'</p>
-                                    <span class="text-muted text-decoration-line-through"><p style="color: red; font-weight: bold;">'.number_format($pItem['price']).'VNĐ</p></span>
-                                    <p style="color: red; font-weight: bold;">'.number_format($pItem['discount']).'VNĐ</p>
-                                    </center>
+                                <div class="text-center">
+                                        <p style = "font-weight: bold;">'.$item['category_name'].'</p>
+                                        <p style = "font-weight: bold;"><h5 class="fw-bolder">'.$item['title'].'</h5></p>
+                                        <span class="text-muted text-decoration-line-through"><p style="color: red; font-weight: bold;">'.number_format($item['price']).'VNĐ</p></span>
+                                        <p style="color: red; font-weight: bold;">'.number_format($item['discount']).'VNĐ</p>
+                                    </div>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        </div>';
-            }
+                            </div>';
+                        }
+                    ?>
+                        <?php
+                    $conunt = 0;
+                        foreach($menuItems as $item){
+                            $sql = "SELECT products.*, category.name AS category_name FROM products
+                            LEFT JOIN category ON products.category_id = category.id WHERE products.category_id =".$item['id']."
+                            ORDER BY products.updated_at DESC limit 0,4";
+                            $items = executeResult($sql);
+                            if ($items == null || count($items)< 4) continue;
+                                # code..
+                            
+                        
+                    ?>
+                    <center><h1><?=$item['name']?></h1></center>
+                    <?php 
+                        foreach ($items as $pItem) {
+                            echo '
+                            <div class="col-md-3 col-6">
+                            <div class="col mb-5">
+                                <div class="card h-100">
+                                <img class="card-img-top" src="'.$pItem['thumbnail'].'" class="card-img-top" alt="" ">
+                                <div class="card-body p-4">
+                                <div class="text-center">
+                                        <p style = "font-weight: bold;">'.$pItem['category_name'].'</p>
+                                        <p style = "font-weight: bold;"><h5 class="fw-bolder">'.$pItem['title'].'</h5></p>
+                                        <span class="text-muted text-decoration-line-through"><p style="color: red; font-weight: bold;">'.number_format($pItem['price']).'VNĐ</p></span>
+                                        <p style="color: red; font-weight: bold;">'.number_format($pItem['discount']).'VNĐ</p>
+                                    </div> 
+                                    </div>
+                                </div>
+                            </div>
+                            </div>';
+                }
+                    ?>
+            <?php
+                        }
                 ?>
-           <?php
-                    }
-            ?>
-            </div>
+            
             </div>
         </div>
     
