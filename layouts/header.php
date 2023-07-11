@@ -6,6 +6,16 @@
         <meta name="description" content="" />
         <meta name="author" content="" />
         <title>Trang chủ - Đặt ngay</title>
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+	<!-- jQuery library -->
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+
+	<!-- Popper JS -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+
+	<!-- Latest compiled JavaScript -->
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
         <!-- Favicon-->
       
         <!-- Bootstrap icons-->
@@ -50,7 +60,7 @@
         </nav>
         <!-- Header-->
         <header class="bg-dark py-5">
-            <div class="container px-4 px-lg-5 my-5">
+            <div class=" px-4 px-lg-5 ">
             <div id="demo" class="carousel slide" data-ride="carousel">
 
 <!-- Indicators -->
@@ -64,15 +74,15 @@
 <div class="carousel-inner">
   <div class="carousel-item active">
     <img src="https://cdn.tgdd.vn/Files/2021/10/23/1392936/huong-dan-chi-tiet-cach-lam-mien-tron-thit-bo-kieu-han-quoc-202112301225177254.jpg"
-     alt="Los Angeles" style="width: 420px; height: 100%;">
+     alt="Los Angeles" style="width: 420px; height: 100%;display: block;margin-left: auto;margin-right: auto;width: 50%;">
   </div>
   <div class="carousel-item">
-    <img src="https://nhaphonet.vn/wp-content/uploads/2023/04/com-tam-sa-bi-chuong-da-lat-2.jpg" 
-    alt="Chicago" style="width: 420px; height: 100%;">
+  <img src="https://cdn.tgdd.vn/Files/2021/10/23/1392936/huong-dan-chi-tiet-cach-lam-mien-tron-thit-bo-kieu-han-quoc-202112301225177254.jpg"
+     alt="Los Angeles" style="width: 420px; height: 100%;display: block;margin-left: auto;margin-right: auto;width: 50%;">
   </div>
   <div class="carousel-item">
-    <img src="https://cdn3.ivivu.com/2022/08/B%C3%BAn-ch%E1%BA%A3-Tuy%E1%BA%BFt-34-2.jpg"
-     alt="New York" style="width: 420px; height: 100%;">
+  <img src="https://cdn.tgdd.vn/Files/2021/10/23/1392936/huong-dan-chi-tiet-cach-lam-mien-tron-thit-bo-kieu-han-quoc-202112301225177254.jpg"
+     alt="Los Angeles" style="width: 420px; height: 100%;display: block;margin-left: auto;margin-right: auto;width: 50%;">
   </div>
 </div>
 

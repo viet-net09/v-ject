@@ -27,18 +27,22 @@ $lastItem = executeResult($sql);
             <div class="row">
                 <?php 
                     foreach ($lastItem as $item) {
-                        echo ' <div class="col-md-3 col-6">
+                        echo ' 
+                        <div class="col-md-3 col-6">
                         <div class="col mb-5">
                             <div class="card h-100">
-                                    <img src="'.$item['thumbnail'].'" class="card-img-top" alt="" style="width: 100%; height:100px">
-                                <div class="card-body p-4">
-                                <p style = "font-weight: bold;">'.$item['category_name'].'</p>
-                                <p style = "font-weight: bold;">'.$item['title'].'</p>
-                                <p style="color: red; font-weight: bold;">'.number_format($item['discount']).'VNĐ</p>
+                                    <img src="'.$item['thumbnail'].'" class="card-img-top" alt="" style="width: 100%; height:260px">
+                                <div class="card-body p-2">
+                                    <center>
+                                    <p style = "font-weight: bold;">'.$item['category_name'].'</p>
+                                    <p style = "font-weight: bold;">'.$item['title'].'</p>
+                                    <span class="text-muted text-decoration-line-through"><p style="color: red; font-weight: bold;">'.number_format($item['price']).'VNĐ</p></span>
+                                    <p style="color: red; font-weight: bold;">'.number_format($item['discount']).'VNĐ</p>
+                                    </center>
                                 </div>
                             </div>
                         </div>
-                </div>';
+                        </div>';
                     }
                 ?>
                     <?php
@@ -56,18 +60,22 @@ $lastItem = executeResult($sql);
                  <center><h1><?=$item['name']?></h1></center>
                 <?php 
                     foreach ($items as $pItem) {
-                        echo ' <div class="col-md-3 col-6">
+                        echo '
+                        <div class="col-md-3 col-6">
                         <div class="col mb-5">
                             <div class="card h-100">
-                                    <img src="'.$pItem['thumbnail'].'" class="card-img-top" alt="" style="width: 100%; height:100px">
+                                    <img src="'.$pItem['thumbnail'].'" class="card-img-top" alt="" style="width: 100%; height:160px">
                                 <div class="card-body p-4">
-                                <p style = "font-weight: bold;">'.$pItem['category_name'].'</p>
-                                <p style = "font-weight: bold;">'.$pItem['title'].'</p>
-                                <p style="color: red; font-weight: bold;">'.number_format($pItem['discount']).'VNĐ</p>
+                                    <center>
+                                    <p style = "font-weight: bold;">'.$pItem['category_name'].'</p>
+                                    <p style = "font-weight: bold;">'.$pItem['title'].'</p>
+                                    <span class="text-muted text-decoration-line-through"><p style="color: red; font-weight: bold;">'.number_format($pItem['price']).'VNĐ</p></span>
+                                    <p style="color: red; font-weight: bold;">'.number_format($pItem['discount']).'VNĐ</p>
+                                    </center>
                                 </div>
                             </div>
                         </div>
-                </div>';
+                        </div>';
             }
                 ?>
            <?php
