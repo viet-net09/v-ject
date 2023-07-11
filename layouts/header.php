@@ -1,3 +1,19 @@
+<?php
+//
+    session_start();
+    require_once('untils/untillity.php');
+    require_once('database/dbhelper.php');
+//đăng nhập
+
+$sql = "SELECT * FROM category";
+$menuItem = executeResult($sql);
+
+$menuItems = executeResult($sql);
+
+$sql = "SELECT products.*, category.name AS category_name FROM products
+LEFT JOIN category ON products.category_id = category.id ORDER BY products.updated_at DESC limit 0,12";
+$lastItem = executeResult($sql);
+?>
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -5,7 +21,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Trang chủ - Đặt ngay</title>
+        <title>The Stepmber</title>
         <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
 
 	<!-- jQuery library -->
@@ -58,43 +74,3 @@
                 </div>
             </div>
         </nav>
-        <!-- Header-->
-        <header class="bg-dark py-5">
-            <div class=" px-4 px-lg-5 ">
-            <div id="demo" class="carousel slide" data-ride="carousel">
-
-<!-- Indicators -->
-<ul class="carousel-indicators">
-  <li data-target="#demo" data-slide-to="0" class="active"></li>
-  <li data-target="#demo" data-slide-to="1"></li>
-  <li data-target="#demo" data-slide-to="2"></li>
-</ul>
-
-<!-- The slideshow -->
-<div class="carousel-inner">
-  <div class="carousel-item active">
-    <img src="https://cdn.tgdd.vn/Files/2021/10/23/1392936/huong-dan-chi-tiet-cach-lam-mien-tron-thit-bo-kieu-han-quoc-202112301225177254.jpg"
-     alt="Los Angeles" style="width: 420px; height: 100%;display: block;margin-left: auto;margin-right: auto;width: 50%;">
-  </div>
-  <div class="carousel-item">
-  <img src="https://cdn.tgdd.vn/Files/2021/10/23/1392936/huong-dan-chi-tiet-cach-lam-mien-tron-thit-bo-kieu-han-quoc-202112301225177254.jpg"
-     alt="Los Angeles" style="width: 420px; height: 100%;display: block;margin-left: auto;margin-right: auto;width: 50%;">
-  </div>
-  <div class="carousel-item">
-  <img src="https://cdn.tgdd.vn/Files/2021/10/23/1392936/huong-dan-chi-tiet-cach-lam-mien-tron-thit-bo-kieu-han-quoc-202112301225177254.jpg"
-     alt="Los Angeles" style="width: 420px; height: 100%;display: block;margin-left: auto;margin-right: auto;width: 50%;">
-  </div>
-</div>
-
-<!-- Left and right controls -->
-<a class="carousel-control-prev" href="#demo" data-slide="prev">
-  <span class="carousel-control-prev-icon"></span>
-</a>
-<a class="carousel-control-next" href="#demo" data-slide="next">
-  <span class="carousel-control-next-icon"></span>
-</a>
-
-</div>
-                
-            </div>
-        </header>
