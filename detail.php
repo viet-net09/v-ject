@@ -13,6 +13,90 @@ $sql = "SELECT products.*, category.name AS category_name FROM products
 LEFT JOIN category ON products.category_id = category.id ORDER BY products.updated_at DESC limit 0,4";
 $lastItem = executeResult($sql);
 ?>
+<style>
+    a{
+    text-decoration: none;
+    color: black;
+}
+
+.buttons_added {
+    opacity:1;
+    display:inline-block;
+    display:-ms-inline-flexbox;
+    display:inline-flex;
+    white-space:nowrap;
+    vertical-align:top;
+}
+.is-form {
+    overflow:hidden;
+    position:relative;
+    background-color:#f9f9f9;
+    height:2.2rem;
+    width:1.9rem;
+    padding:0;
+    text-shadow:1px 1px 1px #fff;
+    border:1px solid #ddd;
+}
+.is-form:focus,.input-text:focus {
+    outline:none;
+}
+.is-form.minus {
+    border-radius:4px 0 0 4px;
+}
+.is-form.plus {
+    border-radius:0 4px 4px 0;
+}
+.input-qty {
+    background-color:#fff;
+    height:2.2rem;
+    text-align:center;
+    font-size:1rem;
+    display:inline-block;
+    vertical-align:top;
+    margin:0;
+    border-top:1px solid #ddd;
+    border-bottom:1px solid #ddd;
+    border-left:0;
+    border-right:0;
+    padding:0;
+}
+.input-qty::-webkit-outer-spin-button,.input-qty::-webkit-inner-spin-button {
+    -webkit-appearance:none;
+    margin:0;
+}
+
+</style>
+
+<div class="container" style="margin-top: 20px; margin-bottom:20px ;">
+    <div class="row">
+        <div class="col-md-6">
+            <img src="<?=$product['thumbnail']?>" style="width: 100%;">
+        </div>
+        <div class="col-md-6">
+            <a href="index.php">Trang chủ</a>
+            <a href="category.php?id=<?=$product['category_id']?>"> >> <?=$product['category_name']?></a>
+            >>  <?=$product['title']?>
+        <h2><?=$product['title']?></h2>
+        <p>
+        <span class="text-muted text-decoration-line-through"><?=number_format($product['price'])?>VND</span> 
+        </p>
+        <p style="font-size: xx-large;">
+       
+        <?=number_format($product['discount'])?> VND
+        </p>
+            <div class="buttons_added">
+                <input class="minus is-form" type="button" value="-">
+                <input aria-label="quantity" class="input-qty" max="50" min="1" name="" type="number" value="1">
+                <input class="plus is-form" type="button" value="+">
+                <button class="btn-success"> Thêm vào giỏ hàng</button>
+            </div>
+           <h3>CHi tiết về món</h3>
+           <div class="col-md-12">
+                <?=$product['description']?>
+           </div>
+        </div> 
+    </div>
+</div>
 <center><h1>Sản phẩm liên quan</h1></center>
 
 
@@ -27,11 +111,11 @@ $lastItem = executeResult($sql);
                             <div class="col-md-3 col-6">
                             <div class="col mb-5">
                                 <div class="card h-100">
-                                <a href="detetil.php?id='.$item['id'].'"><img class="card-img-top" src="'.$item['thumbnail'].'" class="card-img-top" alt="" "></a>
+                                <a href="detail.php?id='.$item['id'].'"><img class="card-img-top" src="'.$item['thumbnail'].'" class="card-img-top" alt="" "></a>
                                 <div class="card-body p-4">
                                 <div class="text-center">
                                         <p style = "font-weight: bold;">'.$item['category_name'].'</p>
-                                        <a href="detetil.php?id='.$item['id'].'"><p style = "font-weight: bold;"><h5 class="fw-bolder">'.$item['title'].'</h5></p></a>
+                                        <a href="detail.php?id='.$item['id'].'"><p style = "font-weight: bold;"><h5 class="fw-bolder">'.$item['title'].'</h5></p></a>
                                         <span class="text-muted text-decoration-line-through"><p style="color: red; font-weight: bold;">'.number_format($item['price']).'VNĐ</p></span>
                                         <p style="color: red; font-weight: bold;">'.number_format($item['discount']).'VNĐ</p>
                                     </div>
@@ -53,5 +137,25 @@ $lastItem = executeResult($sql);
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <!-- Core theme JS-->
         <script src="js/scripts.js"></script>
+        <script>//<![CDATA[
+$('input.input-qty').each(function() {
+  var $this = $(this),
+    qty = $this.parent().find('.is-form'),
+    min = Number($this.attr('min')),
+    max = Number($this.attr('max'))
+  if (min == 0) {
+    var d = 0
+  } else d = min
+  $(qty).on('click', function() {
+    if ($(this).hasClass('minus')) {
+      if (d > min) d += -1
+    } else if ($(this).hasClass('plus')) {
+      var x = Number($this.val()) + 1
+      if (x <= max) d += 1
+    }
+    $this.attr('value', d).val(d)
+  })
+})
+//]]></script>
     </body>
 </html>
