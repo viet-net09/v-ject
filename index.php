@@ -14,11 +14,11 @@
 <!-- The slideshow -->
 <div class="carousel-inner">
   <div class="carousel-item active">
-    <img src="https://cdn.tgdd.vn/Files/2021/10/23/1392936/huong-dan-chi-tiet-cach-lam-mien-tron-thit-bo-kieu-han-quoc-202112301225177254.jpg"
+    <img src="https://th.bing.com/th/id/R.aec7f74bd32657faa71fedc86e200247?rik=lbXbzwUQfgvJlQ&riu=http%3a%2f%2fquanhohua.com%2fwp-content%2fuploads%2f2017%2f12%2fmon-ngon-2.jpg&ehk=2Nwz8no0VUgBSDWv6s68KZfb2WKpL56Xh3lsEGE5rU0%3d&risl=&pid=ImgRaw&r=0"
      alt="Los Angeles" style="width: 420px; height: 100%;display: block;margin-left: auto;margin-right: auto;width: 50%;">
   </div>
   <div class="carousel-item">
-  <img src="https://cdn.tgdd.vn/Files/2021/10/23/1392936/huong-dan-chi-tiet-cach-lam-mien-tron-thit-bo-kieu-han-quoc-202112301225177254.jpg"
+  <img src="https://toplist.vn/images/800px/dear-joe-coffee-345134.jpg"
      alt="Los Angeles" style="width: 420px; height: 100%;display: block;margin-left: auto;margin-right: auto;width: 50%;">
   </div>
   <div class="carousel-item">

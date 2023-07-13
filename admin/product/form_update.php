@@ -17,12 +17,12 @@ if (!empty($_POST)) {
         WHERE id = $id ";
        
 execute($sql);
-$msg = "cập nhập thành công";
+$msg = "Cập nhật thành công";
     } else {
         //INSERT
         $sql = "INSERT INTO products (title, price, discount, thumbnail, description, category_id, created_at, updated_at, deleted)
         VALUES ('$title', '$price', '$discount', '$thumbnail', '$description', '$category_id', '$created_at', '$updated_at', 0)";
 execute($sql);
-$msg = "thêm mới thành công";
+$msg = "Thêm mới thành công";
     }
 }
