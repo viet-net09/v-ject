@@ -14,7 +14,7 @@
 <!-- The slideshow -->
 <div class="carousel-inner">
   <div class="carousel-item active">
-    <img src="https://th.bing.com/th/id/R.aec7f74bd32657faa71fedc86e200247?rik=lbXbzwUQfgvJlQ&riu=http%3a%2f%2fquanhohua.com%2fwp-content%2fuploads%2f2017%2f12%2fmon-ngon-2.jpg&ehk=2Nwz8no0VUgBSDWv6s68KZfb2WKpL56Xh3lsEGE5rU0%3d&risl=&pid=ImgRaw&r=0"
+    <img src="https://th.bing.com/th/id/OIP.Apl4DdoQvS2E1yfxzk-UmQAAAA?pid=ImgDet&rs=1"
      alt="Los Angeles" style="width: 420px; height: 100%;display: block;margin-left: auto;margin-right: auto;width: 50%;">
   </div>
   <div class="carousel-item">
