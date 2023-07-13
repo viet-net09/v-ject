@@ -68,7 +68,7 @@ $lastItem = executeResult($sql);
                         <button class="btn btn-outline-dark" type="submit">
                             <i class="bi-cart-fill me-1"></i>
                             Giỏ hàng
-                            <span class="badge bg-dark text-white ms-1 rounded-pill">0</span>
+                            <span class="badge bg-dark text-white ms-1 rounded-pill">1</span>
                         </button>
                     </form>
                 </div>
