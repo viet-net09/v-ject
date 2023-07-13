@@ -51,9 +51,9 @@
                             <div class="col-md-3 col-6">
                             <div class="col mb-5">
                                 <div class="card h-100">
-                               <a href="detail.php?id='.$item['id'].'"> <img class="card-img-top" src="'.$item['thumbnail'].'" class="card-img-top" alt="" "></a>
-                                <div class="card-body p-4">
-                                <div class="text-center">
+                                    <a href="detail.php?id='.$item['id'].'"> <img class="card-img-top" src="'.$item['thumbnail'].'" class="card-img-top" alt="" "></a>
+                                    <div class="card-body p-4">
+                                    <div class="text-center">
                                         <p style = "font-weight: bold;">'.$item['category_name'].'</p>
                                         <a href="detail.php?id='.$item['id'].'"><p style = "font-weight: bold;"><h5 class="fw-bolder">'.$item['title'].'</h5></p></a>
                                         <span class="text-muted text-decoration-line-through"><p style="color: red; font-weight: bold;">'.number_format($item['price']).'VNĐ</p></span>
@@ -104,6 +104,7 @@
             
             </div>
         </div>
+        
     
        
 
