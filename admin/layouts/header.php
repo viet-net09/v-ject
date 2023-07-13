@@ -30,7 +30,7 @@
     <body class="sb-nav-fixed">
         <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
             <!-- Navbar Brand-->
-             <a class="navbar-brand ps-3"  href="<?=$baseUrl?>home/index.php">Start Bootstrap</a>
+             <a class="navbar-brand ps-3"  href="<?=$baseUrl?>home/index.php">The September</a>
             <!-- Sidebar Toggle-->
             <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i class="fas fa-bars"></i></button>
             <!-- Navbar Search-->
@@ -87,7 +87,7 @@
                                 </nav>
                             </div>
                             <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapsePages" aria-expanded="false" aria-controls="collapsePages">
-                                <div class="sb-nav-link-icon"><i class="bi bi-people"></i></div>
+                                <div class="sb-nav-link-icon"><i class="bi bi-people"></i> </div>
                                 Người dùng
                                 <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
                             </a>
