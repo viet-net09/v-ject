@@ -85,9 +85,9 @@ $lastItem = executeResult($sql);
         <?=number_format($product['discount'])?> VND
         </p>
             <div class="buttons_added">
-                <input class="minus is-form" type="button" value="-">
+                <input class="minus is-form" type="button" value="-" oneclick"addMoreCart(-1)>
                 <input aria-label="quantity" class="input-qty" max="50" min="1" name="" type="number" value="1">
-                <input class="plus is-form" type="button" value="+">
+                <input class="plus is-form" type="button" value="+" oneclick"addMoreCart(1)">
                 <button class="btn-success"> Thêm vào giỏ hàng</button>
             </div>
            <h3>CHi tiết về món</h3>
@@ -156,6 +156,7 @@ $('input.input-qty').each(function() {
     $this.attr('value', d).val(d)
   })
 })
+
 //]]></script>
     </body>
 </html>
