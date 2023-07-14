@@ -19,16 +19,16 @@
 <!-- The slideshow -->
 <div class="carousel-inner">
   <div class="carousel-item active">
-    <img src="https://media-cdn.tripadvisor.com/media/photo-s/14/32/03/91/getlstd-property-photo.jpg"
-     alt="Los Angeles" style="width: 420px; height: 100%;display: block;margin-left: auto;margin-right: auto;width: 50%;">
+    <img src="https://yummyday.vn/uploads/images/banh-mi-thit-nuong-6.jpg"
+     alt="Los Angeles" style="width: 420px;max-width:450px; height: 100%; max-height:260px;display: block;margin-left: auto;margin-right: auto;width: 50%;">
+  </div>
+  <div class="carousel-item">
+  <img src="https://posapp.vn/wp-content/uploads/2020/02/mojito-bac-ha.jpg "
+     alt="Los Angeles" style="width: 420px;max-width:450px; height: 100%;max-height:260px;display: block;margin-left: auto;margin-right: auto;width: 50%;">
   </div>
   <div class="carousel-item">
   <img src="https://cdn.tgdd.vn/Files/2020/05/20/1256908/troi-mua-thu-lam-banh-xeo-kieu-mien-bac-gion-ngon-it-dau-mo-202005201034115966.jpg"
-     alt="Los Angeles" style="width: 420px; height: 100%;display: block;margin-left: auto;margin-right: auto;width: 50%;">
-  </div>
-  <div class="carousel-item">
-  <img src="https://cdn.tgdd.vn/Files/2021/10/23/1392936/huong-dan-chi-tiet-cach-lam-mien-tron-thit-bo-kieu-han-quoc-202112301225177254.jpg"
-     alt="Los Angeles" style="width: 420px; height: 100%;display: block;margin-left: auto;margin-right: auto;width: 50%;">
+     alt="Los Angeles" style="width: 420px;max-width:450px; height: 100%;max-height:260px;display: block;margin-left: auto;margin-right: auto;width: 50%;">
   </div>
 </div>
 
