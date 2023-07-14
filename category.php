@@ -10,7 +10,12 @@ $lastItem = executeResult($sql);
 ?>
 
 
-
+<style>
+     a{
+    text-decoration: none;
+    color: black;
+    }
+</style>
       
         <!-- Section-->
         <section class="py-5">
@@ -27,8 +32,8 @@ $lastItem = executeResult($sql);
                                 <div class="text-center">
                                         <p style = "font-weight: bold;">'.$item['category_name'].'</p>
                                         <a href="detail.php?id='.$item['id'].'"><p style = "font-weight: bold;"><h5 class="fw-bolder">'.$item['title'].'</h5></p></a>
-                                        <span class="text-muted text-decoration-line-through"><p style="color: red; font-weight: bold;">'.number_format($item['price']).'VNĐ</p></span>
-                                        <p style="color: red; font-weight: bold;">'.number_format($item['discount']).'VNĐ</p>
+                                        <span class="text-muted text-decoration-line-through"><p style="color: red; font-weight: bold;">'.number_format($item['price']).'Đ</p></span>
+                                        <p style="color: red; font-weight: bold;">'.number_format($item['discount']).'Đ</p>
                                     </div>
                                     </div>
                                 </div>

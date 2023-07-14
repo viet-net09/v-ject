@@ -53,16 +53,6 @@ $lastItem = executeResult($sql);
                                 echo '<li><a class="nav-link" href="category.php?id='.$item['id'].'">'.$item['name'].'</a></li>';
                             }
                         ?>
-                        <li class="nav-item"><a class="nav-link" href="#!">Tổng quan</a></li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Shop</a>
-                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" href="#!">Tất cả sản phẩm</a></li>
-                                <li><hr class="dropdown-divider" /></li>
-                                <li><a class="dropdown-item" href="#!">Sản phẩm bán chạy</a></li>
-                                <li><a class="dropdown-item" href="#!">Sản phẩm mới</a></li>
-                            </ul>
-                        </li>
                     </ul>
                     <form class="d-flex">
                         <button class="btn btn-outline-dark" type="submit">

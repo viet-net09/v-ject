@@ -56,13 +56,13 @@
                             <div class="col-md-3 col-6">
                             <div class="col mb-5">
                                 <div class="card h-100">
-                                    <a href="detail.php?id='.$item['id'].'"> <img class="card-img-top" src="'.$item['thumbnail'].'" class="card-img-top" alt="" "></a>
+                                    <a href="detail.php?id='.$item['id'].'"> <img style"max-height:160px;"class="card-img-top" src="'.$item['thumbnail'].'" class="card-img-top" alt="" "></a>
                                     <div class="card-body p-4">
                                     <div class="text-center">
                                         <p style = "font-weight: bold;">'.$item['category_name'].'</p>
                                         <a href="detail.php?id='.$item['id'].'"><p style = "font-weight: bold;"><h5 class="fw-bolder">'.$item['title'].'</h5></p></a>
-                                        <span class="text-muted text-decoration-line-through"><p style="color: red; font-weight: bold;">'.number_format($item['price']).'VNĐ</p></span>
-                                        <p style="color: red; font-weight: bold;">'.number_format($item['discount']).'VNĐ</p>
+                                        <span class="text-muted text-decoration-line-through"><p style="color: red; font-weight: bold;">'.number_format($item['price']).'Đ</p></span>
+                                        <p style="color: red; font-weight: bold;">'.number_format($item['discount']).'Đ</p>
                                     </div>
                                     </div>
                                 </div>
@@ -94,8 +94,8 @@
                                 <div class="text-center">
                                         <p style = "font-weight: bold;">'.$pItem['category_name'].'</p>
                                         <a href="detail.php?id='.$pItem['id'].'"><p style = "font-weight: bold;"><h5 class="fw-bolder">'.$pItem['title'].'</h5></p></a>
-                                        <span class="text-muted text-decoration-line-through"><p style="color: red; font-weight: bold;">'.number_format($pItem['price']).'VNĐ</p></span>
-                                        <p style="color: red; font-weight: bold;">'.number_format($pItem['discount']).'VNĐ</p>
+                                        <span class="text-muted text-decoration-line-through"><p style="color: red; font-weight: bold;">'.number_format($pItem['price']).'Đ</p></span>
+                                        <p style="color: red; font-weight: bold;">'.number_format($pItem['discount']).'Đ</p>
                                     </div> 
                                     </div>
                                 </div>

@@ -67,43 +67,39 @@ $lastItem = executeResult($sql);
 
 </style>
 
-<div class="container" style="margin-top: 20px; margin-bottom:20px ;">
-    <div class="row">
-        <div class="col-md-6">
-            <img src="<?=$product['thumbnail']?>" style="width: 100%;">
-        </div>
-        <div class="col-md-6">
-            <a href="index.php">Trang chủ</a>
-            <a href="category.php?id=<?=$product['category_id']?>"> >> <?=$product['category_name']?></a>
-            >>  <?=$product['title']?>
-        <h2><?=$product['title']?></h2>
-        <p>
-        <span class="text-muted text-decoration-line-through"><?=number_format($product['price'])?>VND</span> 
-        </p>
-        <p style="font-size: xx-large;">
-       
-        <?=number_format($product['discount'])?> VND
-        </p>
-            <div class="buttons_added">
-                <input class="minus is-form" type="button" value="-" oneclick"addMoreCart(-1)>
-                <input aria-label="quantity" class="input-qty" max="50" min="1" name="" type="number" value="1">
-                <input class="plus is-form" type="button" value="+" oneclick"addMoreCart(1)">
-                <button class="btn-success"> Thêm vào giỏ hàng</button>
+<section class="py-5">
+            <div class="container px-4 px-lg-5 my-5">
+                <div class="row gx-4 gx-lg-5 align-items-center">
+                    <div class="col-md-6"><img class="card-img-top mb-5 mb-md-0" src="<?=$product['thumbnail']?>"  alt="..." /></div>
+                    <div class="col-md-6">
+                        <div class="small mb-1">            
+                            <a href="index.php">Trang chủ</a>
+                            <a href="category.php?id=<?=$product['category_id']?>">
+                            >> <?=$product['category_name']?></a>
+                            >>  <?=$product['title']?> </div>
+                            <h2><?=$product['title']?></h2>
+                        <div class="fs-5 mb-5">
+                            <span class="text-decoration-line-through"><?=number_format($product['price'])?>VND</span>
+                            <span>  <?=number_format($product['discount'])?> VND</span>
+                        </div>
+                        <p class="lead"><?=$product['description']?></p>
+                        <div class="d-flex">
+                            <input class="minus is-form" type="button" value="-" oneclick"addMoreCart(-1)>
+                            <input aria-label="quantity" class="input-qty" max="50" min="1" name="" type="number" value="1">
+                            <input class="plus is-form" type="button" value="+" oneclick"addMoreCart(1)">
+                            <button class="btn btn-outline-dark flex-shrink-0" type="button">
+                                <i class="bi-cart-fill me-1"></i>
+                                Thêm vào giỏ hàng
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
-           <h3>CHi tiết về món</h3>
-           <div class="col-md-12">
-                <?=$product['description']?>
-           </div>
-        </div> 
-    </div>
-</div>
-<center><h1>Sản phẩm liên quan</h1></center>
+        </section>
 
-
-      
-        <!-- Section-->
-        <section class="py-5">
-        <div class="container px-4 px-lg-5 mt-5">
+        <section class="py-5 bg-light">
+            <div class="container px-4 px-lg-5 mt-5">
+        <h2 class="fw-bolder mb-4">Sản phẩm liên quan</h2>
             <div class="row">
                     <?php 
                         foreach ($lastItem as $item) {
@@ -116,8 +112,8 @@ $lastItem = executeResult($sql);
                                 <div class="text-center">
                                         <p style = "font-weight: bold;">'.$item['category_name'].'</p>
                                         <a href="detail.php?id='.$item['id'].'"><p style = "font-weight: bold;"><h5 class="fw-bolder">'.$item['title'].'</h5></p></a>
-                                        <span class="text-muted text-decoration-line-through"><p style="color: red; font-weight: bold;">'.number_format($item['price']).'VNĐ</p></span>
-                                        <p style="color: red; font-weight: bold;">'.number_format($item['discount']).'VNĐ</p>
+                                        <span class="text-muted text-decoration-line-through"><p style="color: red; font-weight: bold;">'.number_format($item['price']).'Đ</p></span>
+                                        <p style="color: red; font-weight: bold;">'.number_format($item['discount']).'Đ</p>
                                     </div>
                                     </div>
                                 </div>
@@ -129,7 +125,8 @@ $lastItem = executeResult($sql);
             </div>
         </div>
     
-       
+        </div>
+        </section>
 
         </section>
 <?php require_once('./layouts/footer.php')?>
