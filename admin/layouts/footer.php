@@ -37,11 +37,12 @@
 <footer class="py-4 bg-light mt-auto">
                     <div class="container-fluid px-4">
                         <div class="d-flex align-items-center justify-content-between small">
-                            <div class="text-muted">Copyright &copy; Your Website 2023</div>
+
                             <div>
-                                <a href="#">Privacy Policy</a>
-                                &middot;
-                                <a href="#">Terms &amp; Conditions</a>
+                               <p>Thông tin liên hệ</p>
+                                <br><p href=""class="m-0 text-center text-black">Trần Quốc Việt Phone-Number:0866544305</p>
+                                <br><p href=""class="m-0 text-center text-black">Lê Thị An Phone-Number:0862885911</p>
+                
                             </div>
                         </div>
                     </div>

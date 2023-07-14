@@ -10,11 +10,16 @@
   <li data-target="#demo" data-slide-to="1"></li>
   <li data-target="#demo" data-slide-to="2"></li>
 </ul>
-
+<style>
+     a{
+    text-decoration: none;
+    color: black;
+    }
+</style>
 <!-- The slideshow -->
 <div class="carousel-inner">
   <div class="carousel-item active">
-    <img src="https://th.bing.com/th/id/OIP.Apl4DdoQvS2E1yfxzk-UmQAAAA?pid=ImgDet&rs=1"
+    <img src="https://media-cdn.tripadvisor.com/media/photo-s/14/32/03/91/getlstd-property-photo.jpg"
      alt="Los Angeles" style="width: 420px; height: 100%;display: block;margin-left: auto;margin-right: auto;width: 50%;">
   </div>
   <div class="carousel-item">
