@@ -12,6 +12,7 @@ $category_id = $product['category_id'];
 $sql = "SELECT products.*, category.name AS category_name FROM products
 LEFT JOIN category ON products.category_id = category.id ORDER BY products.updated_at DESC limit 0,4";
 $lastItem = executeResult($sql);
+
 ?>
 <style>
     a{
@@ -84,12 +85,12 @@ $lastItem = executeResult($sql);
                         </div>
                         <p class="lead"><?=$product['description']?></p>
                         <div class="d-flex">
-                            <input class="minus is-form" type="button" value="-" oneclick"addMoreCart(-1)>
-                            <input aria-label="quantity" class="input-qty" max="50" min="1" name="" type="number" value="1">
-                            <input class="plus is-form" type="button" value="+" oneclick"addMoreCart(1)">
-                            <button class="btn btn-outline-dark flex-shrink-0" type="button">
+                            <button class="btn btn-light" style="border: solid 1px; border-radius: 0px;"  onclick="addMoreCart(-1)">-</button>
+                            <input aria-label="quantity" type="number" name="num" class="form-control" step="1" value="1" min="1" style="max-width: 90px;border: solid 1px; border-radius: 0px" onchange="fixCartNum()">
+                            <button class="btn btn-light" style="border: solid 1px; border-radius: 0px;" onclick="addMoreCart(1)">+</button>
+                            <button class="btn btn-outline-dark flex-shrink-0" type="button" onclick="addMoreCartt(<?=$product['id']?>,$('[name=num]').val())">
                                 <i class="bi-cart-fill me-1"></i>
-                                Thêm vào giỏ hàng
+                                Thêm vào giỏ hàng 
                             </button>
                         </div>
                     </div>
@@ -133,8 +134,9 @@ $lastItem = executeResult($sql);
         <!-- Bootstrap core JS-->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <!-- Core theme JS-->
-        <script src="js/scripts.js"></script>
+    
         <script>//<![CDATA[
+
 $('input.input-qty').each(function() {
   var $this = $(this),
     qty = $this.parent().find('.is-form'),
@@ -153,7 +155,29 @@ $('input.input-qty').each(function() {
     $this.attr('value', d).val(d)
   })
 })
+function addMoreCart(delta) {
+    num = parseInt($('[name=num]').val())
+    num += delta
+    if(num<1) num = 1;
+    $('[name=num]').val(num)
+    
+}
+function addMoreCartt(productId, num) {
+    $.post('api/ajax_request.php', {
+			'action': 'add',
+			'id': productId,
+            'num': num
+		}, function(data) {
+			location.reload()
+		})
+    
+}
+
+function fixCartNum() {
+    $('[name=num]').val(Math.abs($('[name=num]').val()))
+}
 
 //]]></script>
+
     </body>
 </html>

@@ -3,6 +3,7 @@
     session_start();
     require_once('untils/untillity.php');
     require_once('database/dbhelper.php');
+
 //đăng nhập
 
 $sql = "SELECT * FROM category";
@@ -13,6 +14,16 @@ $menuItems = executeResult($sql);
 $sql = "SELECT products.*, category.name AS category_name FROM products
 LEFT JOIN category ON products.category_id = category.id ORDER BY products.updated_at DESC limit 0,12";
 $lastItem = executeResult($sql);
+$cart = [];
+if(isset($_SESSION['cart'])) {
+	$cart = $_SESSION['cart'];
+}
+$count = 0;
+foreach ($cart as $item) {
+	$count += $item['num'];
+}
+
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -54,13 +65,23 @@ $lastItem = executeResult($sql);
                             }
                         ?>
                     </ul>
-                    <form class="d-flex">
-                        <button class="btn btn-outline-dark" type="submit">
-                            <i class="bi-cart-fill me-1"></i>
+                    <?php
+                        if (!isset($_SESSION['cart'])) {
+                            $_SESSION['cart'] = [];
+                        }
+                        $count = 0;
+
+                        foreach($_SESSION['cart'] as $item){
+                            $count += $item['num'];
+                        }
+                    ?>
+                    <a href="cart.php">  
+                        <button class="btn btn-outline-dark" >
+                        <i class="bi-cart-fill me-1"></i>
                             Giỏ hàng
-                            <span class="badge bg-dark text-white ms-1 rounded-pill">1</span>
+                            <span class="badge bg-dark text-white ms-1 rounded-pill"><?=$count?></span>
                         </button>
-                    </form>
+                    </a>
                 </div>
             </div>
         </nav>
