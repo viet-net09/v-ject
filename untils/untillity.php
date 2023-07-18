@@ -60,10 +60,29 @@ function getUserToken() {
     $item = executeResult($sql, true);
     if($item != null){
         $userId = $item['user_id'];
-        $sql = "SELECT * FROM users WHERE id = '$userId' AND  deleted = 0";
+        $sql = "SELECT * FROM users WHERE id = '$userId' AND  deleted = 0 AND role_id = 1";
         $item = executeResult($sql, true);
         if($item != null){
             $_SESSION['user'] = $item;
+            return $item;
+        }
+    }
+    return null;
+}
+
+function getAdminToken() {
+    if(isset($_SESSION['admin'])){
+        return $_SESSION['admin'];
+    }
+    $token = getCookie('token');
+    $sql = "SELECT * FROM tokens WHERE token = '$token'";
+    $item = executeResult($sql, true);
+    if($item != null){
+        $adminId = $item['user_id'];
+        $sql = "SELECT * FROM users WHERE id = '$adminId' AND  deleted = 0 AND role_id = 2";
+        $item = executeResult($sql, true);
+        if($item != null){
+            $_SESSION['admin'] = $item;
             return $item;
         }
     }

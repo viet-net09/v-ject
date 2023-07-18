@@ -8,49 +8,49 @@
 	}
 ?>
 <!-- body -->
+<link rel="stylesheet" href="css/styles.css">
 <div class="container">
 	<div class="row">
-		<div class="col-md-12">
-		<table class="table table-bordered">
-			<thead>
-				<th>
-					<th>No</th>
-					<th>Thumbnail</th>
-					<th>Title</th>
-					<th>Price</th>
-					<th>Num</th>
-					<th>Total</th>
-					<th></th>
-				</th>
-			</thead>
-			<tbody>
-<?php
-	$count = 0;
-	$total = 0;
-	foreach ($cart as $item) {
-		$total += $item['num']*$item['price'];
-		echo '
-			<tr><td>
-				<td>'.(++$count).'</td>
-				<td><img src="'.$item['thumbnail'].'" style="height: 100px"/></td>
-				<td>'.$item['title'].'</td>
-				<td>'.$item['num'].'</td>
-				<td>'.number_format($item['price'], 0, ',', '.').'</td>
-				<td>'.number_format($item['num']*$item['price'], 0, ',', '.').'</td>
-				<td><button class="btn btn-danger" onclick="deleteCart('.$item['id'].')">Delete</button></td>
-				</td>
-			</tr>';
-	}
+	<table>
+    <tr>
+        <th>STT</th>
+        <th>Thumbnail</th>
+        <th>Tiêu đề</th>
+        <th>Giá</th>
+        <th>Số lượng</th>
+        <th>Tổng tiền</th>
+        <th></th>
+    </tr>
+<?php 
+	if(!isset($_SESSION['cart'])) {
+        $_SESSION['cart'] = [];
+  }
+  $index = 0;
+  foreach($_SESSION['cart'] as $item){
+    echo'<tr>
+            <td>'.(++$index).'</td>
+            <td><img src="'.$item['thumbnail'].'" style="height:80px"></td>
+            <td>'.$item['title'].'</td>
+            <td> <span class="text-muted text-decoration-line-through"><p style="color: red; font-weight: bold;">'.number_format($item['price']).'Đ</p></span>
+			<p style="color: red; font-weight: bold;">'.number_format($item['discount']).'Đ</p></td>
+            <td style="display: flex;">
+            <button class="btn btn-light" style="border: solid 1px; border-radius: 0px;"  onclick="addMoreCart('.$item['id'].',-1)">-</button>
+			<input aria-label="quantity" type="number" id="num_'.$item['id'].'" name="num" class="form-control"  value="'.$item['num'].'" min="1" style="max-width: 60px;border: solid 1px; border-radius: 0px" onchange="fixCartNum()">
+            <button class="btn btn-light" style="border: solid 1px; border-radius: 0px;" onclick="addMoreCart('.$item['id'].',1)">+</button>			
+            </td>
+            <td>'.number_format($item['discount']*$item['num']).' Đ</td>
+            <td><button class="btn-danger" onclick="updateCart('.$item['id'].',0)">Xóa</button></td>
+        </tr>';
+  }
 ?>
-			</tbody>
-		</table>
-		<p style="font-size: 30px; color: red">
-			Total: <?=number_format($total, 0, ',', '.')?>
-		</p>
-		<button class="btn btn-success" style="width: 100%; font-size: 32px;">Checkout</button>
-	</div>
-</div></div>
-
+</table>
+<a href="checkout.php">
+<button type="button" class="btn btn-dark btn-block btn-lg"
+    data-mdb-ripple-color="dark" style=" font-size:26px;">Register</button>
+    </a>
+</div>
+</div>
+</div>
 <script type="text/javascript">
 	function deleteCart(id) {
 		$.post('api/api-product.php', {
@@ -60,7 +60,29 @@
 			location.reload()
 		})
 	}
+	function fixCartNum(id) {
+    $('#num_'+id).val(Math.abs($('#num_'+id).val()))
+    updateCart(id,   $('#num_'+id).val())
+}
+function addMoreCart(id, delta) {
+    num = parseInt($('#num_'+id).val())
+    num += delta
+    if(num<1) num = 1;
+    $('#num_'+id).val(num)
+    
+    updateCart(id,num)
+}
+function updateCart(productId, num) {
+    $.post('api/ajax_request.php', {
+			'action': 'update_cart',
+			'id': productId,
+            'num': num
+		}, function(data) {
+			location.reload()
+		})
+    
+}
 </script>
-<?php
-	include_once('layouts/footer.php');
-?>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS-->
+        <script src="js/scripts.js"></script>

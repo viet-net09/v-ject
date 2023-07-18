@@ -9,7 +9,7 @@ if(!empty($_POST)) {
     $pwd = getPost('password');
     $pwd =  getSecurityMD5($pwd);
     $sql = "SELECT * FROM users WHERE email = '$email' 
-    AND password = '$pwd' AND deleted = 0";
+    AND password = '$pwd' AND deleted = 0 AND role_id = 1";
     $useExist = executeResult("SELECT * FROM users WHERE email = '$email'", true);
     $userExist = executeResult($sql, true);
     

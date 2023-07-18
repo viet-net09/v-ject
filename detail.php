@@ -164,7 +164,7 @@ function addMoreCart(delta) {
 }
 function addMoreCartt(productId, num) {
     $.post('api/ajax_request.php', {
-			'action': 'add',
+			'action': 'cart',
 			'id': productId,
             'num': num
 		}, function(data) {
