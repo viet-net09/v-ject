@@ -7,6 +7,7 @@ $baseUrl ='../';
     $sql = "SELECT users.*, role.name as role_name FROM users LEFT JOIN role ON users.role_id = role.id WHERE users.deleted = 0";
     $data = executeResult($sql);
 ?>
+
 <link rel="stylesheet" href="<?=$baseUrl?>CSS/admin.css">
 <div class="row" style="margin-top: 30px;">
    <div class="col-md-12 table-responsive">

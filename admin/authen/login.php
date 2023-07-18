@@ -3,10 +3,17 @@ session_start();
 require_once ('../../untils/untillity.php');
 require_once ('../../database/dbhelper.php');
 require_once ('./login_process.php');
+require_once ('./users.php');
+
+
 	$user = getUserToken();
 	if($user != null ) {
 		header('Location: ../index.php ');
 		die();
+	}
+	$admin = getAdminToken();
+	if($admin != null){
+		header('Location: ../home/index.php');
 	}
 ?>
 <!DOCTYPE html>
@@ -26,7 +33,7 @@ require_once ('./login_process.php');
 	<!-- Latest compiled JavaScript -->
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
     <link rel="stylesheet" href="../CSS/authen.css">
-	<link rel="icon" type="image/jpg" href="https://symbols.vn/wp-content/uploads/2021/12/Hinh-anh-Do-An-Chibi-doc-dao-nhat.jpg">
+	<link rel="icon" type="image/jpg" href="https://f18-zpc.zdn.vn/1443436288021792312/68283d447e56ae08f747.jpg">
 </head>
 <body>
 <div class="warpper">

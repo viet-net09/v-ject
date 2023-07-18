@@ -9,7 +9,7 @@ if(!empty($_POST)) {
     $pwd = getPost('password');
     $pwd =  getSecurityMD5($pwd);
     $sql = "SELECT * FROM users WHERE email = '$email' 
-    AND password = '$pwd' AND deleted = 0";
+    AND password = '$pwd' AND deleted = 0 AND role_id = 1";
     $useExist = executeResult("SELECT * FROM users WHERE email = '$email'", true);
     $userExist = executeResult($sql, true);
     
@@ -25,7 +25,7 @@ if(!empty($_POST)) {
             $sql = "INSERT INTO tokens (user_id, token, created_at)
                     VALUES ('$userId', '$token', '$created_at')";
             execute($sql);
-            header('Location: ../index.php');
+            header('Location: ../home/index.php ');
             die();
         }
     }

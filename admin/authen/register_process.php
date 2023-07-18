@@ -3,6 +3,7 @@
 	require_once ('../../database/dbhelper.php');
 
 
+
 $fullname = $email = $msg = '';
 if(!empty($_POST)) {
     $fullname = getPost('fullname');
@@ -21,7 +22,7 @@ if(!empty($_POST)) {
             $sql = "INSERT INTO users (fullname, email, password, role_id, created_at, updated_at, deleted) 
                                 VALUES ('$fullname', '$email', '$pwd', 2, '$created_at', '$updated_at', 0)";
             execute($sql);
-            header('Location: ../authen/login.php');
+            header('Location: ./login.php');
             die();
         }
     }

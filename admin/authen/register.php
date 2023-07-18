@@ -20,7 +20,7 @@
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
 	<link rel="stylesheet" href="../CSS/authen.css">
     <meta charset="utf-8">
-    <link rel="icon" type="image/jpg" href="https://symbols.vn/wp-content/uploads/2021/12/Hinh-anh-Do-An-Chibi-doc-dao-nhat.jpg">
+	<link rel="icon" type="image/jpg" href="https://f18-zpc.zdn.vn/1443436288021792312/68283d447e56ae08f747.jpg">
 </head>
 <body>
 <div class="warpper">

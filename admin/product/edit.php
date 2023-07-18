@@ -31,7 +31,7 @@ if($id != '' && $id > 0 ) {
 <link rel="stylesheet" href="../CSS/admin.css">
 <div class="row" style="margin-top: 30px;">
    <div class="col-md-12 table-responsive">
-    <a href="./index.php"><h4>Thêm/Sửa tài khoản người dùng</h4></a>
+    <a href="./index.php"><h4>Thêm/Sửa danh mục</h4></a>
     <h5  class="text-center" style="color: red;" ><?= $msg ?></h5>
 			<div class="panel panel-primary">
 				<div class="panel-body" style="width: auto; margin: 20px 30px; margin-top: 50px;">
